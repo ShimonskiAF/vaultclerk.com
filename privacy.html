@@ -3,33 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var h=document.documentElement,v={};try{v=JSON.parse(localStorage.getItem('vc-view2')||'{}')||{}}catch(e){}
+var t=v.theme||(window.matchMedia&&matchMedia('(prefers-contrast: more)').matches?'contrast':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+if(t!=='light')h.setAttribute('data-theme',t);if(v.calm)h.setAttribute('data-calm','');if(v.dys)h.setAttribute('data-dys','');})();</script>
 <title>Privacy — Vault Clerk beta sign-up</title>
 <meta name="description" content="What the Vault Clerk beta sign-up form collects, why, where it is kept, and how to leave or have it deleted.">
 <link rel="canonical" href="https://vaultclerk.com/privacy">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-body{margin:0;background:#14130F;color:#F4F1EA;font:400 17px/1.65 Inter,system-ui,sans-serif}
-header{padding:20px 24px}
-header a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:600 15px/1 Cinzel,Georgia,serif;letter-spacing:.18em}
-header a span{background:linear-gradient(180deg,#FFFFFF 0%,#E2DFD8 45%,#9C9993 55%,#CFCCC5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #000)}
-header svg{width:36px;height:36px}
-main{max-width:760px;margin:0 auto;padding:24px 24px 80px}
-h1{font:600 clamp(36px,5vw,48px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 20px}
-h2{font:600 26px/1.2 "Cormorant Garamond",Georgia,serif;margin:36px 0 8px}
-p,li{color:#D8D2C4}
-a{color:#E2C07F}
-.card{position:relative;border-radius:22px;border:1px solid #3E4247;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.45);background:radial-gradient(circle at 35% 30%,#F0EDE6 0,#8E8B85 2.9px,#4A4D52 4.2px,rgba(0,0,0,0) 4.5px),radial-gradient(circle at 35% 30%,#F0EDE6 0,#8E8B85 2.9px,#4A4D52 4.2px,rgba(0,0,0,0) 4.5px),radial-gradient(circle at 35% 30%,#F0EDE6 0,#8E8B85 2.9px,#4A4D52 4.2px,rgba(0,0,0,0) 4.5px),radial-gradient(circle at 35% 30%,#F0EDE6 0,#8E8B85 2.9px,#4A4D52 4.2px,rgba(0,0,0,0) 4.5px),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,#26292D 0%,#1B1D20 100%);background-size:10px 10px,10px 10px,10px 10px,10px 10px,auto,auto;background-repeat:no-repeat;background-position:14px 14px,calc(100% - 14px) 14px,14px calc(100% - 14px),calc(100% - 14px) calc(100% - 14px),0 0,0 0;padding:44px 48px}
-@media (max-width:600px){.card{padding:36px 24px}}
-.turn{transform-box:view-box;transform-origin:50% 50%;animation:s 9s linear infinite}@keyframes s{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.turn{animation:none}}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:#14130F url(/vault-bg.svg) center top/cover no-repeat}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Cinzel;src:url(/fonts/cinzel-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:OpenDyslexic;src:url(/fonts/OpenDyslexic-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:OpenDyslexic;src:url(/fonts/OpenDyslexic-Bold.woff) format("woff");font-weight:600;font-display:swap}
+:root{--ground:#E4E5EB;--frame:#D9DBE3;--surface:#FFFFFF;--sunk:#E4E5EB;--border-card:#D3D6DF;--divider:#E7E8EE;--border-control:#868AA0;
+--ink:#12122A;--ink2:#31334A;--muted:#4D4F66;--primary:#4B3FD6;--on-primary:#FFFFFF;--link:#3F33C4;--link-hover:#2E2596;--tint:#E6E4FB;--on-tint:#3A2FB8;
+--signal:#C8F04A;--on-signal:#12122A;--live:#3B5200;--live-tint:#E4F8B0;--live-border:#CBEA7A;--danger:#B0361F;--danger-tint:#FBE4DE;--money:#7A4A00;--money-tint:#FCEFD2;
+--glass:rgba(255,255,255,.82);--shadow-card:0 1px 2px rgba(15,23,41,.05);--shadow-raised:0 1px 3px rgba(15,23,41,.10);--shadow-sheet:0 30px 80px rgba(18,18,42,.22);
+--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Cormorant Garamond",Georgia,serif;--wm:Cinzel,"Trajan Pro",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+[data-theme=dark]{--ground:#0F1020;--frame:#15162B;--surface:#1B1C33;--sunk:#14152A;--border-card:#2C2E4A;--divider:#26283F;--border-control:#7377A8;--ink:#EEEEF8;--ink2:#C9CADF;--muted:#A2A4C0;
+--primary:#5B50E6;--link:#ABA4FF;--link-hover:#C9C4FF;--tint:#2A2652;--on-tint:#C6C1FF;--live:#C8F04A;--live-tint:#26330B;--live-border:#3D5112;--danger:#FF9F88;--danger-tint:#3B1D17;--money:#F5C76B;--money-tint:#3A2C0E;--glass:rgba(27,28,51,.82);--shadow-sheet:0 30px 80px rgba(0,0,0,.5)}
+[data-theme=contrast]{--ground:#FFFFFF;--frame:#FFFFFF;--surface:#FFFFFF;--sunk:#F2F2F7;--border-card:#12122A;--divider:#5A5C75;--border-control:#12122A;--ink:#000;--ink2:#12122A;--muted:#2B2D45;
+--primary:#2E22C2;--link:#2E22C2;--link-hover:#1B1380;--on-tint:#1B1380;--live:#233300;--live-border:#233300;--danger:#8A1F0C;--money:#5A3600;--glass:#FFFFFF;--shadow-card:none;--shadow-sheet:none}
+[data-calm] *{backdrop-filter:none!important;transition:none!important;animation:none!important}
+[data-calm] .sheet,[data-calm] .hero-art .card{transform:none!important;box-shadow:none!important}
+html{-webkit-text-size-adjust:100%}*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--sans);min-height:100vh}
+a{color:var(--link)}a:hover{color:var(--link-hover)}
+header{max-width:760px;margin:0 auto;padding:22px 16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}.brand .hub{fill:#C8F04A}
+.wm{font:600 15px/1 var(--wm);letter-spacing:.18em}
+main{max-width:760px;margin:0 auto;padding:8px 16px 64px}
+.card{background:var(--surface);border:1px solid var(--border-card);border-radius:20px;padding:36px clamp(20px,5vw,44px)}
+h1{font:500 clamp(36px,6vw,52px)/1.05 var(--display);margin:0 0 16px}
+h2{font:600 19px/1.3 var(--sans);margin:28px 0 6px}
+p{margin:0 0 12px;color:var(--ink2)}.lead{font-size:19px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--primary);color:var(--on-primary);font:600 16px/1 var(--sans);text-decoration:none;margin-top:12px}
+.btn:hover{color:var(--on-primary);filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+[data-theme=contrast] .card{border-width:2px}
 </style>
 </head>
 <body>
-<header><a href="/" aria-label="Vault Clerk home"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="wPR" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="106" y2="110"><stop offset="0" stop-color="#D9D6CF"/><stop offset=".5" stop-color="#A3A09A"/><stop offset="1" stop-color="#55524D"/></linearGradient><linearGradient id="wPI" gradientUnits="userSpaceOnUse" x1="106" y1="110" x2="14" y2="10"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".45"/></linearGradient><linearGradient id="wPS" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="100" y2="100"><stop offset="0" stop-color="#D9D6CF"/><stop offset=".5" stop-color="#9C9993"/><stop offset="1" stop-color="#55524D"/></linearGradient><radialGradient id="wPH" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#E2C688"/><stop offset=".6" stop-color="#C49E5C"/><stop offset="1" stop-color="#8A6A35"/></radialGradient><filter id="wPD" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#000" flood-opacity="0.6"/></filter></defs><g filter="url(#wPD)"><circle cx="60" cy="60" r="53" fill="none" stroke="url(#wPR)" stroke-width="6"/><circle cx="60" cy="60" r="56.2" fill="none" stroke="#0B0C0D" stroke-width="0.8" opacity=".8"/><circle cx="60" cy="60" r="49.6" fill="none" stroke="url(#wPI)" stroke-width="1"/><g class="turn"><g stroke="url(#wPS)" stroke-width="7.5" stroke-linecap="round"><line x1="60" y1="60" x2="60" y2="19" transform="rotate(0 60 60)"/><line x1="60" y1="60" x2="60" y2="19" transform="rotate(90 60 60)"/><line x1="60" y1="60" x2="60" y2="19" transform="rotate(180 60 60)"/><line x1="60" y1="60" x2="60" y2="19" transform="rotate(270 60 60)"/></g><g stroke="#FFFFFF" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round"><line x1="58.4" y1="48" x2="58.4" y2="21" transform="rotate(0 60 60)"/><line x1="58.4" y1="48" x2="58.4" y2="21" transform="rotate(90 60 60)"/><line x1="58.4" y1="48" x2="58.4" y2="21" transform="rotate(180 60 60)"/><line x1="58.4" y1="48" x2="58.4" y2="21" transform="rotate(270 60 60)"/></g><circle cx="60" cy="60" r="11.5" fill="url(#wPH)" stroke="#5E4520" stroke-width="1"/><circle cx="60" cy="60" r="9.8" fill="none" stroke="#F3DCA4" stroke-opacity=".35" stroke-width="0.7"/></g></g></svg><span>VAULT CLERK</span></a></header>
+<header><a class="brand" href="/" aria-label="Vault Clerk home"><svg class="wheel " width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle class="hub" cx="16" cy="16" r="3.4"/><path d="M16 5.6v6.6M16 19.8v6.6M5.6 16h6.6M19.8 16h6.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="wm">VAULT CLERK</span></a></header>
 <main>
-  <div class="card">
+<div class="card">
     <h1>Privacy: the beta sign-up</h1>
     <p>The Vault Clerk app runs on your own computer and uploads nothing. The beta sign-up form on this site is the one part that goes online, so here is exactly what happens with it.</p>
 
@@ -49,7 +73,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#14130F url
     <p>Email <a href="mailto:privacy@vaultclerk.com">privacy@vaultclerk.com</a> to leave the beta list or have your details deleted. Australia's Privacy Act applies. If you're in the EU or UK, the GDPR applies and you can ask for a copy of your details or their deletion at any time.</p>
 
     <h2>This website</h2>
-    <p>This site uses no cookies, no analytics and no trackers. It is hosted by Vercel, which processes standard request data such as your IP address to serve the pages. Pages load fonts from Google Fonts, so Google receives your IP address when the fonts load.</p>
+    <p>This site uses no cookies, no analytics and no trackers. It is hosted by Vercel, which processes standard request data such as your IP address to serve the pages. The fonts come from this site too, so no other company is asked for anything when a page loads.</p>
 
     <p style="margin-top:32px"><a href="/#beta">Back to the sign-up form</a></p>
   </div>
