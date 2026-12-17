@@ -49,3 +49,8 @@ Short silent clips recorded in the beta with the app's sample vault, in its Ligh
 
 - [Vault Clerk home](https://vaultclerk.com/): what Vault Clerk is, how it works, FAQ and the beta sign-up.
 - [Privacy](https://vaultclerk.com/privacy): what the beta sign-up collects and how to have it deleted.
+
+## Notes and free templates
+
+- Notes (https://vaultclerk.com/notes): weekly music business notes for independent musicians: a problem and its fix every Tuesday, and the Business desk every Friday. RSS: https://vaultclerk.com/feed.xml
+- Free templates (https://vaultclerk.com/templates): Split Sheet and Project Metadata (release metadata), in Word and PDF, free to use and adapt for your own work. Starting points, not legal advice. The contract templates are published only after a lawyer has reviewed them.

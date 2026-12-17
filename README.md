@@ -13,3 +13,9 @@ Copy follows the project doc "Vault Clerk: what the app does today (for the land
 - `GOOGLE_SERVICE_ACCOUNT_JSON`: service account key JSON, editor on the sign-up sheet only
 - `BETA_SHEET_ID`: the sign-up sheet's ID
 - `BETA_SHEET_RANGE` (optional): defaults to `A1`, the first tab
+
+## Notes and free templates
+
+- Posts: `content/notes/*.md`; template pages: `content/templates/*.md` (front matter, then Markdown). Template files go in `downloads/`, first-page previews in `templates/previews/`.
+- Build: `python3 tools/build_pages.py` (needs `pip install markdown`). It writes `notes/`, `templates/*.html`, `feed.xml` and `sitemap.xml`. Only posts with `status: published` and a date of today or earlier go out, so rebuild and deploy on each post's day.
+- Review build: `python3 tools/build_pages.py --preview` adds drafts and future posts, marked Draft and kept out of search. Never commit or deploy a preview build to production.
