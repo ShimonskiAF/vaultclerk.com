@@ -26,4 +26,4 @@ One page that holds everything a distributor, PRO or music supervisor asks for a
 
 ## How to fill it in
 
-Fill in one sheet per release, and keep it next to the masters. Update it as codes arrive: the UPC usually comes from your distributor, and the ISRCs from your distributor or your national ISRC agency.
+Fill in one sheet per release, and keep it next to the masters. Update it as codes arrive: the UPC usually comes from your distributor, and the ISRCs from your distributor or the US ISRC agency.

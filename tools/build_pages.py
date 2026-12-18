@@ -17,8 +17,8 @@ SITE = "https://vaultclerk.com"
 PREVIEW = "--preview" in sys.argv
 TODAY = datetime.date.today()
 SYD = datetime.timezone(datetime.timedelta(hours=11))
-BETA_LINE = "Vault Clerk is in beta, and testers get a free licence at launch."
-NOT_ADVICE = "Starting points, not legal, tax or financial advice. Have a lawyer check before you sign. Written with Australian and US paperwork in mind."
+BETA_LINE = "Vault Clerk is in beta, and testers get a free license at launch."
+NOT_ADVICE = "Starting points, not legal, tax or financial advice. Have a lawyer check before you sign. Written with US paperwork in mind."
 
 
 def read(kind):
@@ -47,7 +47,7 @@ def esc(t):
 
 
 def nice_date(d):
-    return f"{d.day} {d.strftime('%B %Y')}"
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 
 STYLE = open(os.path.join(ROOT, "tools", "pages.css"), encoding="utf-8").read()
@@ -64,7 +64,7 @@ def page(path, title, description, body, ld=None, og_type="website", noindex=Fal
     robots = "noindex, nofollow" if noindex else "index, follow, max-image-preview:large"
     ld_block = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ""
     return f"""<!doctype html>
-<html lang="en-AU">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,7 +83,7 @@ def page(path, title, description, body, ld=None, og_type="website", noindex=Fal
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/og-indigo.png">
-<meta property="og:locale" content="en_AU">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@VaultClerkApp">
 {ld_block}<style>
@@ -161,7 +161,7 @@ def main():
                 f'<h1>{esc(p["title"])}</h1><p class="lead">{esc(p["description"])}</p>{p["body"]}{tcard}{beta_box()}'
                 f'<p class="fine">{NOT_ADVICE}</p><p class="back"><a href="/notes">← All notes</a></p></article>')
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
-              "datePublished": p["date"].isoformat(), "inLanguage": "en-AU", "url": f"{SITE}/notes/{p['slug']}",
+              "datePublished": p["date"].isoformat(), "inLanguage": "en-US", "url": f"{SITE}/notes/{p['slug']}",
               "author": {"@type": "Organization", "name": "Vault Clerk"},
               "publisher": {"@type": "Organization", "@id": "https://cravingsofa.com/#org", "name": "Craving Sofa Entertainment"},
               "isPartOf": {"@type": "Blog", "@id": f"{SITE}/notes#blog", "name": "Vault Clerk Notes"}}
@@ -175,7 +175,7 @@ def main():
     body = (f'<section class="list"><p class="kicker">Notes</p><h1>Music business notes for independent musicians</h1>'
             f'<p class="lead">Every Tuesday, a problem independent musicians run into and how to fix it. Every Friday, the Business desk: '
             f'one piece of news, one free template and one place worth knowing. <a href="/feed.xml">Follow by RSS</a>.</p><ol class="items">{items}</ol>{beta_box()}</section>')
-    ld = {"@context": "https://schema.org", "@type": "Blog", "@id": f"{SITE}/notes#blog", "name": "Vault Clerk Notes", "url": f"{SITE}/notes", "inLanguage": "en-AU"}
+    ld = {"@context": "https://schema.org", "@type": "Blog", "@id": f"{SITE}/notes#blog", "name": "Vault Clerk Notes", "url": f"{SITE}/notes", "inLanguage": "en-US"}
     write("notes/index.html", page("/notes", "Music business notes for independent musicians | Vault Clerk",
                                    "Weekly notes for independent musicians: a problem and its fix every Tuesday, and the Business desk every Friday.", body, ld))
 
@@ -188,7 +188,7 @@ def main():
                 f'<div><p>{file_buttons(t)}</p><p class="meta">Free to use and adapt for your own work. Please don\'t resell it.</p>{rel_line}</div></div>'
                 f'{t["body"]}{beta_box()}<p class="fine">{NOT_ADVICE}</p><p class="back"><a href="/templates">← All free templates</a></p></article>')
         ld = {"@context": "https://schema.org", "@type": "DigitalDocument", "name": f"{t['title']} template", "description": t["description"],
-              "url": f"{SITE}/templates/{t['slug']}", "isAccessibleForFree": True, "inLanguage": "en-AU",
+              "url": f"{SITE}/templates/{t['slug']}", "isAccessibleForFree": True, "inLanguage": "en-US",
               "publisher": {"@type": "Organization", "@id": "https://cravingsofa.com/#org", "name": "Craving Sofa Entertainment"}}
         write(f"templates/{t['slug']}.html", page(f"/templates/{t['slug']}", f"{t['headline']} (Word and PDF) | Vault Clerk", t["description"], body, ld))
 
@@ -198,7 +198,7 @@ def main():
     body = (f'<section class="list"><p class="kicker">Free templates</p><h1>Free music business templates</h1>'
             f'<p class="lead">The paperwork an independent musician needs, free to download in Word and PDF. More are on the way.</p>'
             f'<ol class="items">{cards}</ol>'
-            f'<p>The contract templates (producer, session player, sync and master licence, live performance, commissioned score, statement of work and NDA) '
+            f'<p>The contract templates (producer, session player, sync and master license, live performance, commissioned score, statement of work and NDA) '
             f'come here after a lawyer has reviewed them. Until then they come with the app, as starting points.</p>{beta_box()}<p class="fine">{NOT_ADVICE}</p></section>')
     write("templates/index.html", page("/templates", "Free music business templates for independent musicians | Vault Clerk",
                                        "Free split sheet, release metadata and other music business templates for independent musicians, in Word and PDF.", body))
@@ -210,7 +210,7 @@ def main():
         f"<pubDate>{format_datetime(datetime.datetime.combine(p['date'], datetime.time(10), SYD))}</pubDate><description>{esc(p['description'])}</description></item>"
         for p in live)
     write("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Vault Clerk Notes</title><link>{SITE}/notes</link>'
-                      f'<description>Music business notes for independent musicians.</description><language>en-au</language>{items}</channel></rss>\n')
+                      f'<description>Music business notes for independent musicians.</description><language>en-us</language>{items}</channel></rss>\n')
 
     # sitemap
     urls = [("/", "2026-12-12"), ("/privacy", "2026-12-04"), ("/notes", TODAY.isoformat()), ("/templates", TODAY.isoformat())]
