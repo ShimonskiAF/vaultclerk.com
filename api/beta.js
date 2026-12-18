@@ -9,7 +9,7 @@ const crypto = require('crypto');
 
 const ROLES = ['Artist', 'Engineer / producer', 'Session player', 'Teacher', 'Content creator', 'Manager / label', 'Other'];
 const COMPUTERS = ['Mac', 'Windows'];
-const FOLDERS = ['Yes, organised', 'Yes, messy', "No, it's everywhere"];
+const FOLDERS = ['Yes, organized', 'Yes, organised', 'Yes, messy', "No, it's everywhere"];
 const LIMIT = 5;               // submissions per IP
 const WINDOW_MS = 60 * 60 * 1000; // per hour
 const hits = new Map();        // best effort: per warm instance
